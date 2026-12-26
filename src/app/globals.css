@@ -1,26 +1,63 @@
 @import "tailwindcss";
 
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
-}
-
-@theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
-}
-
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
+  --bg: #050706;
+  --glow-top: #101A10;
+  --card-from: #0E1410;
+  --card-to: #151F16;
+  --accent: #B7FF00;
+  --text-main: #F4F7F2;
+  --text-secondary: #A4AEA5;
 }
 
 body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  background: var(--bg);
+  color: var(--text-main);
+  font-family: var(--font-manrope), system-ui, -apple-system, sans-serif;
+}
+
+.phone-glow {
+  background:
+    radial-gradient(ellipse 90% 38% at 50% 0%, rgba(183, 255, 0, 0.14) 0%, rgba(16, 26, 16, 0.85) 45%, #050706 100%);
+}
+
+.lime-card {
+  background: linear-gradient(155deg, #0E1410 0%, #151F16 100%);
+  border: 1px solid rgba(255, 255, 255, 0.09);
+  border-radius: 18px;
+}
+
+.glass-bar {
+  background: rgba(14, 20, 16, 0.78);
+  backdrop-filter: blur(18px);
+  -webkit-backdrop-filter: blur(18px);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.btn-lime {
+  background: #B7FF00;
+  color: #101800;
+  border-radius: 14px;
+  font-weight: 700;
+  transition: transform 120ms ease, filter 120ms ease;
+}
+
+.btn-lime:hover {
+  filter: brightness(1.06);
+}
+
+.btn-lime:active {
+  transform: scale(0.985);
+}
+
+.btn-ghost {
+  background: rgba(255, 255, 255, 0.03);
+  color: #F4F7F2;
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  border-radius: 14px;
+  font-weight: 600;
+}
+
+.btn-ghost:hover {
+  background: rgba(255, 255, 255, 0.07);
 }
