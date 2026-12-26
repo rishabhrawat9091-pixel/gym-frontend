@@ -16,8 +16,8 @@ type FloorSummary = { me: { mode: string }; friends: Array<{ status: string }> }
 function formatAssistantText(text: string) {
   return text
     .replace(/(?:\\[ \t]*)+$/gm, "")
-    .replace(/\*\*([\s\S]*?)\*\*/g, "$1")
-    .replace(/__([\s\S]*?)__/g, "$1");
+    .replace(/\*\*([^]*?)\*\*/g, "$1")
+    .replace(/__([^]*?)__/g, "$1");
 }
 
 const QUICK_PROMPTS = [
